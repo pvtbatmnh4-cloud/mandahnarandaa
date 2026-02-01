@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Уучлаарай ❤️</title>
+<style>
+body {
+  margin:0;
+  height:100vh;
+  font-family: system-ui,sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+  background-image: url('https://i.imgur.com/JV0b2pA.jpg'); /* direct image URL */
+  background-size: cover;
+  background-position: center;
+}
+
+/* overlay эхлэх товч */
+#overlay{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  background: rgba(0,0,0,0.4);
+}
+#overlay div{
+  padding:18px 36px;
+  font-size:24px;
+  border-radius:40px;
+  background:rgba(255,255,255,.25);
+  backdrop-filter:blur(8px);
+}
+
+/* rain үг */
+#rain span{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  transform:translateX(-50%);
+  display:block;
+  font-size:20px;
+  animation:fall linear forwards;
+  line-height:1.2em;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+
+/* countdown */
+#countdown{
+  position:absolute;
+  top:40%;
+  width:100%;
+}
+#number{font-size:70px;}
+
+/* main уучлалт текст */
+.hidden{display:none;}
+#main{
+  position:absolute;
+  top:22%;
+  width:100%;
+  padding:0 16px;
+}
+.sorry{
+  font-size:16px;
+  max-width:400px;
+  margin:0 auto 20px;
+  line-height:1.5;
+  text-align:left;
+}
+
+/* Тийм / Үгүй товч + цайвар дөрвөлжин */
+.buttons button{
+  font-size:18px;
+  padding:12px 26px;
+  border-radius:30px;
+  border:none;
+  margin:10px;
+}
+#yes{background:#ff4b5c;color:white;}
+#no{background:#555;color:white; position:absolute;}
+.square{
+  width:80px;
+  height:80px;
+  background:rgba(255,255,255,0.5); /* цайвар өнгө */
+  border:2px solid white;
+  display:inline-block;
+  margin-left:10px;
+}
+</style>
+</head>
+<body>
+
+<div id="overlay"><div>❤️ Үргэлжлүүлэх</div></div>
+<iframe id="yt" width="0" height="0" allow="autoplay"></iframe>
+<div id="rain"></div>
+<div id="countdown"><div id="number">5</div></div>
+
+<div id="main" class="hidden">
+  <p class="sorry">
+    Намайг уучлаарай хайрт минь, чамдаа би маш их хайртай. 
+    Уурлуулж гомдоохыг хүсдэггүй ч заримдаа оллиггүй алдаа гаргчих юмаа. 
+    Чамайг надад ямар их үнэ цэнэтэй нандин гэдгийг мэддэг байхаа гэж бодож байна л даа. 
+    Гэхдээ л дахин дахин хэлж, мэдрүүлмээр санагддаг шүү.
+  </p>
+  <h2>Намайг уучлах уу?</h2>
+  <div class="buttons">
+    <button id="yes">Тийм</button>
+    <div class="square"></div>
+    <button id="no">Үгүй</button>
+    <div class="square"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+(function(){ emailjs.init("ALUNCopxPXxJNAxs1"); })();
+</script>
+
+<script>
+const overlay=document.getElementById("overlay");
+const yt=document.getElementById("yt");
+const rain=document.getElementById("rain");
+const main=document.getElementById("main");
+const numberEl=document.getElementById("number");
+
+overlay.onclick=()=>{
+  yt.src="https://www.youtube.com/embed/d3TOaM31u_0?start=93&autoplay=1&mute=0";
+  overlay.style.display="none";
+  startRain();
+  startCount();
+};
+
+function drop(text){
+  const s=document.createElement("span");
+  s.innerText=text;
+  s.style.animationDuration=(3+Math.random()*3)+"s";
+  rain.appendChild(s);
+  setTimeout(()=>s.remove(),6000);
+}
+
+function startRain(){
+  const words = [
+    "Би чамд хайртай","I love you","Je t'aime","Te amo","Ich liebe dich",
+    "Ti amo","Я тебя люблю","사랑해","愛してる","Te iubesc","Szeretlek",
+    "Kocham Cię","Mahal kita","Σ' αγαπώ","Jeg elsker dig","Aloha wau ia 'oe"
+  ];
+  let i = 0;
+  const interval = setInterval(()=>{
+    drop(words[i % words.length]);
+    i++;
+  },150); // үг олноороо урсах
+  window.rainInterval = interval;
+}
+
+function startCount(){
+  let n=5;
+  const t=setInterval(()=>{
+    numberEl.innerText=n;
+    n--;
+    if(n<0){
+      clearInterval(t);
+      clearInterval(window.rainInterval);
+      rain.innerHTML = "";
+      main.classList.remove("hidden");
+    }
+  },1000);
+}
+
+// YES → Email
+document.getElementById("yes").onclick=()=>{
+  emailjs.send(
+    "service_5xe1bic",
+    "template_elcli0v",
+    { message:"Тийм (Гэлэгийн) дарлаа ❤️" }
+  ).then(()=>{ alert("Хариуг чинь илгээлээ ❤️"); });
+};
+
+// NO → бултдаг
+const no=document.getElementById("no");
+no.onmouseover=()=>{
+  no.style.left=Math.random()*70+"%";
+  no.style.top=Math.random()*70+"%";
+};
+</script>
+</body>
+</html>
